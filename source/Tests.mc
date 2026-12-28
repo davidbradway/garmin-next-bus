@@ -72,5 +72,7 @@ function usesRouteIdWhenSignHasNoNumber(logger as Test.Logger) as Boolean {
     Test.assertEqual(l.size(), 2);
     Test.assertEqual(l[0].route, "7");
     Test.assertEqual(l[1].route, "12");
+    Test.assertEqual(Arrivals.routeLabel("Sample HS", 1012), "Sampl");
+    Test.assertEqual(Arrivals.routeLabel("10B: Sample", 1012), "10B");
     return true;
 }

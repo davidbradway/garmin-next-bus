@@ -46,14 +46,14 @@ module Arrivals {
         return (s.substring(open + 1, open + 11) as String).toNumber();
     }
 
-    // "10B: Sample Rd" -> "10B". Some signs have no number ("Riverside HS"), so
-    // those use the route id.
+    // "10B: Sample Rd" -> "10B". Route 1's signs have no number, so those use the
+    // route id. Ids over 99 are internal (10B is 1012), so they are never shown.
     function routeLabel(sign as String, routeId) as String {
         var colon = sign.find(":");
         if (colon != null && colon > 0 && colon <= 5) {
             return sign.substring(0, colon) as String;
         }
-        if (routeId instanceof Number) {
+        if (routeId instanceof Number && routeId < 100) {
             return routeId.toString();
         }
         return sign.length() > 5 ? sign.substring(0, 5) as String : sign;
