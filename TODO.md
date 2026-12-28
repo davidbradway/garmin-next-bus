@@ -17,6 +17,7 @@
 
 ## Website (GitHub Pages)
 
+- [ ] Make the repo public first: while it is private, visitors cannot download releases
 - [ ] Make a page with a download link for the latest release
 - [ ] Include the install and use instructions from the README
 - [ ] Add a screenshot
@@ -35,4 +36,4 @@
 - [ ] Add a build status badge and a screenshot to the README
 - [ ] Add a `CHANGELOG.md`
 - [ ] Add a short `CONTRIBUTING.md` and an issue template
-- [ ] Set the repo description and topics
+- [ ] Add repo topics
