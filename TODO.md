@@ -17,12 +17,13 @@
 
 ## Website (GitHub Pages)
 
-- [ ] Make the repo public first: while it is private, visitors cannot download releases
+- [x] Make the repo public, so visitors can download releases
 - [x] Make a page with a download link for the latest release (`docs/index.html`)
-- [ ] Turn on GitHub Pages: Settings > Pages > branch `main`, folder `/docs`
+- [x] Turn on GitHub Pages: <https://davidbradway.github.io/garmin-next-bus/>
 - [x] Include the install and use instructions from the README
 - [ ] Add a screenshot
-- [ ] Link the site from the README and the repo's website field
+- [x] Link the site from the repo's website field
+- [ ] Link the site from the README
 
 ## Stop lookup
 
@@ -38,4 +39,4 @@
 - [ ] Add a screenshot to the README
 - [x] Add a `CHANGELOG.md`
 - [x] Add a short `CONTRIBUTING.md` and an issue template
-- [ ] Add repo topics
+- [x] Add repo topics
