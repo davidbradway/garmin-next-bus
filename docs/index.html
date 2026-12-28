@@ -24,6 +24,12 @@ dl { display:grid; grid-template-columns:max-content 1fr; gap:.5rem 1.25rem; mar
 dt { font-weight:600; } dd { margin:0; }
 .shot { display:block; width:15rem; height:auto; margin:2rem 0 0; }
 code { overflow-wrap:anywhere; }
+label { display:block; font-weight:600; margin-bottom:.35rem; }
+input { width:100%; font:inherit; color:inherit; background:transparent; border:1px solid var(--soft); border-radius:.5rem; padding:.65rem .8rem; }
+input:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+#stops { list-style:none; margin:0; padding:0; }
+#stops li { display:grid; grid-template-columns:3.75rem 1fr auto; gap:.75rem; align-items:baseline; margin:0; padding:.6rem 0; border-bottom:1px solid var(--line); }
+#stops b { font-size:1.2rem; font-variant-numeric:tabular-nums; }
 footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; padding-bottom:2rem; }
 </style>
 </head>
@@ -35,6 +41,13 @@ footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; pa
 <p class="note">Free and open source. <a href="https://github.com/davidbradway/garmin-next-bus/releases">All versions</a></p>
 <img class="shot" src="screenshot.png" width="331" height="491" alt="Next Bus on a Forerunner 745, listing the next three route 1 buses at Club Blvd at Northgate Mall: 5 minutes (2 late), 32 minutes and 62 minutes">
 
+<h2 id="find">Find your stop number</h2>
+<label for="q">Street, place or stop number</label>
+<input id="q" type="search" autocomplete="off" placeholder="Club Gregson" aria-describedby="status">
+<p id="status" class="note" role="status">Stops on opposite sides of a street can share a name. Use the map link to pick the right one.</p>
+<ul id="stops"></ul>
+<noscript><p>The search needs JavaScript.</p></noscript>
+
 <h2>Install</h2>
 <ol>
 <li>Download <code>NextBus.prg</code> on a computer.</li>
@@ -45,7 +58,7 @@ footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; pa
 
 <h2>Use</h2>
 <dl>
-<dt>START</dt><dd>Add a stop by its four-digit number, or remove the current one</dd>
+<dt>START</dt><dd>Add a stop by its <a href="#find">four-digit number</a>, or remove the current one</dd>
 <dt>UP / DOWN</dt><dd>Switch between saved stops</dd>
 <dt>BACK</dt><dd>Exit</dd>
 </dl>
@@ -55,5 +68,66 @@ footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; pa
 <footer>
 <p>Arrival data: <a href="https://godurhamtransit.org/developer-resources">GoDurham</a>. Unofficial; not affiliated with GoDurham or Garmin. <a href="https://github.com/davidbradway/garmin-next-bus">Source code</a> (MIT)</p>
 </footer>
+<script>
+(function () {
+  var URL_ALL = 'https://godurham.rideralerts.com/InfoPoint/rest/Stops/GetAllStops';
+  var MAX = 25;
+  var SHORT = { street:'st', avenue:'ave', boulevard:'blvd', road:'rd', drive:'dr', lane:'ln', parkway:'pkwy',
+    highway:'hwy', court:'ct', place:'pl', north:'n', south:'s', east:'e', west:'w' };
+  var SKIP = { at:1, and:1 };
+  var q = document.getElementById('q'), list = document.getElementById('stops'), status = document.getElementById('status');
+  var hint = status.textContent, stops = null, loading = false;
+
+  function words(text) {
+    return text.toLowerCase().replace(/['.]/g, '').split(/[^a-z0-9]+/).filter(function (w) {
+      return w && !SKIP[w];
+    }).map(function (w) { return SHORT[w] || w; });
+  }
+
+  function load() {
+    if (stops || loading) return;
+    loading = true;
+    fetch(URL_ALL, { headers: { Accept: 'application/json' } }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (all) {
+      // The watch only takes four-digit numbers.
+      stops = all.filter(function (s) { return s.StopId >= 1000 && s.StopId <= 9999; }).map(function (s) {
+        return { id: s.StopId, name: s.Name, lat: s.Latitude, lon: s.Longitude, words: words(s.Name).concat(String(s.StopId)) };
+      }).sort(function (a, b) { return a.name.localeCompare(b.name) || a.id - b.id; });
+    }).catch(function () { stops = null; }).then(function () {
+      loading = false;
+      show(!stops);
+    });
+  }
+
+  function show(failed) {
+    var want = words(q.value);
+    list.textContent = '';
+    if (!want.length) { status.textContent = hint; return; }
+    if (failed) { status.textContent = "Can't load GoDurham's stop list. Type again to retry."; return; }
+    if (!stops) { status.textContent = 'Loading stops...'; return; }
+    var found = stops.filter(function (s) {
+      return want.every(function (w) { return s.words.some(function (x) { return x.indexOf(w) === 0; }); });
+    });
+    status.textContent = !found.length ? 'No stops match.'
+      : found.length > MAX ? 'Showing ' + MAX + ' of ' + found.length + ' stops. Add another word to narrow it down.'
+      : found.length === 1 ? '1 stop' : found.length + ' stops';
+    found.slice(0, MAX).forEach(function (s) {
+      var li = document.createElement('li'), b = document.createElement('b'), n = document.createElement('span'), a = document.createElement('a');
+      b.textContent = s.id;
+      n.textContent = s.name;
+      a.textContent = 'Map';
+      a.setAttribute('aria-label', 'Map of stop ' + s.id + ', ' + s.name);
+      a.href = 'https://www.google.com/maps/search/?api=1&query=' + Number(s.lat) + ',' + Number(s.lon);
+      li.append(b, n, a);
+      list.append(li);
+    });
+  }
+
+  q.addEventListener('focus', load);
+  q.addEventListener('input', function () { load(); show(false); });
+}());
+</script>
 </body>
 </html>

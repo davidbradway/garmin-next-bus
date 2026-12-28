@@ -12,6 +12,9 @@ Website: <https://davidbradway.github.io/garmin-next-bus/>
 - **START**: add a stop by its four-digit number, or remove the current one
 - **BACK**: exit
 
+Find a stop number with the
+[stop search](https://davidbradway.github.io/garmin-next-bus/#find).
+
 Saved stops are stored only on the watch. The paired phone must be nearby,
 because the watch loads data through it.
 

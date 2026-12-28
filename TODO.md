@@ -27,9 +27,8 @@
 
 ## Stop lookup
 
-- [ ] Give people an easy way to find their four-digit stop number (search by name or map)
-- [ ] Check whether GoDurham already has a page to link to before building one
-- [ ] Link it from the README and the website
+- [x] Give people an easy way to find their four-digit stop number (search by name)
+- [x] Link it from the README and the website
 
 ## Repo basics
 
