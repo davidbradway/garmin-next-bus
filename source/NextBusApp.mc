@@ -13,7 +13,7 @@ class NextBusApp extends Application.AppBase {
         return [view, new ArrivalsDelegate(view)];
     }
 
-    (:release)
+    (:noDemo)
     function seedStops() as Void {
     }
 
