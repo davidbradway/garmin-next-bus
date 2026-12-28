@@ -24,8 +24,18 @@ tracking for that bus yet.
 
 ## Install
 
-Connect the watch to a computer by USB and copy `NextBus.prg` into its
-`GARMIN/APPS` folder. On a Mac you may need an MTP file-transfer app.
+1. Download [NextBus.prg](https://github.com/davidbradway/garmin-next-bus/releases/latest/download/NextBus.prg)
+   on a computer.
+2. Connect the watch by USB. It shows up as a media device (MTP), not a USB drive.
+   - **Windows**: no extra software. Open the watch under **This PC**.
+   - **Mac**: install an MTP app such as [OpenMTP](https://openmtp.ganeshrvel.com/),
+     and quit Garmin Express first.
+3. Copy `NextBus.prg` into the watch's `GARMIN/APPS` folder.
+4. Unplug the watch, press START on the watch face and look for **Next Bus**.
+
+If the watch only charges, try another USB port, then check that its USB mode is
+set to MTP in the system settings. The file may disappear from `APPS` once the
+watch has installed it; that is normal.
 
 ## Build
 

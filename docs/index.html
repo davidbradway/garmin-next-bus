@@ -20,6 +20,7 @@ h2 { font-size:1.3rem; margin:2.5rem 0 .5rem; }
 a { color:var(--link); }
 a:focus-visible { outline:3px solid var(--link); outline-offset:3px; }
 li { margin:.35rem 0; }
+ol, ol ul { padding-left:1.4rem; }
 dl { display:grid; grid-template-columns:max-content 1fr; gap:.5rem 1.25rem; margin:0; }
 dt { font-weight:600; } dd { margin:0; }
 .shot { display:block; width:15rem; height:auto; margin:2rem 0 0; }
@@ -51,10 +52,15 @@ footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; pa
 <h2>Install</h2>
 <ol>
 <li>Download <code>NextBus.prg</code> on a computer.</li>
-<li>Connect the watch to the computer by USB. On a Mac you may need an MTP file-transfer app.</li>
+<li>Connect the watch by USB. It shows up as a media device (MTP), not a USB drive.
+<ul>
+<li><strong>Windows:</strong> no extra software. Open the watch under <strong>This PC</strong>.</li>
+<li><strong>Mac:</strong> install an MTP app such as <a href="https://openmtp.ganeshrvel.com/">OpenMTP</a>, and quit Garmin Express first.</li>
+</ul></li>
 <li>Copy <code>NextBus.prg</code> into the watch's <code>GARMIN/APPS</code> folder.</li>
-<li>Disconnect the watch and open Next Bus.</li>
+<li>Unplug the watch, press START on the watch face and look for <strong>Next Bus</strong>.</li>
 </ol>
+<p class="note">If the watch only charges, try another USB port, then check that its USB mode is set to MTP in the system settings. The file may disappear from <code>APPS</code> once the watch has installed it; that is normal.</p>
 
 <h2>Use</h2>
 <dl>
