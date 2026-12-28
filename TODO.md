@@ -10,16 +10,17 @@
 
 ## Releases
 
-- [ ] Build and attach `NextBus.prg` to a GitHub release when a version tag is pushed
+- [x] Build and attach `NextBus.prg` to a GitHub release when a version tag is pushed
 - [ ] Choose how to sign releases (each build now uses a throwaway key)
-- [ ] Keep the tag and the version in `manifest.xml` in step
+- [x] Keep the tag and the version in `manifest.xml` in step
 - [ ] Publish the first release, v0.1.0, after testing on the watch
 
 ## Website (GitHub Pages)
 
 - [ ] Make the repo public first: while it is private, visitors cannot download releases
-- [ ] Make a page with a download link for the latest release
-- [ ] Include the install and use instructions from the README
+- [x] Make a page with a download link for the latest release (`docs/index.html`)
+- [ ] Turn on GitHub Pages: Settings > Pages > branch `main`, folder `/docs`
+- [x] Include the install and use instructions from the README
 - [ ] Add a screenshot
 - [ ] Link the site from the README and the repo's website field
 

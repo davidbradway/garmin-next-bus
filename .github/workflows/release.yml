@@ -1,0 +1,27 @@
+name: Release
+# Push a tag such as v0.1.0 to build, test and publish NextBus.prg.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the tag matches manifest.xml
+        run: |
+          v=$(grep -oP 'minApiLevel="[^"]*" version="\K[^"]+' manifest.xml)
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match manifest version $v"; exit 1
+          fi
+      - name: Build and test
+        run: docker run --rm -v "$PWD:/app" -w /app --entrypoint /bin/bash ghcr.io/matco/connectiq-tester:latest scripts/build.sh
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/NextBus.prg --repo "$GITHUB_REPOSITORY" --verify-tag --title "Next Bus $GITHUB_REF_NAME" --generate-notes

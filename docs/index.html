@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Bus for Garmin</title>
+<meta name="description" content="Live GoDurham bus arrivals on a Garmin Forerunner 745.">
+<style>
+:root { color-scheme: light dark; --bg:#fff; --fg:#1b1f23; --soft:#59636e; --line:#d5dae0; --btn:#0b5c3b; --btnfg:#fff; --link:#0b5c3b; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171a; --fg:#eceff1; --soft:#a5afb8; --line:#343a40; --btn:#ffd21f; --btnfg:#14171a; --link:#ffd21f; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:1.0625rem/1.6 system-ui, sans-serif; }
+main, footer { max-width:40rem; margin:0 auto; padding:0 1.25rem; }
+main { padding-top:3rem; }
+h1 { font-size:2.25rem; line-height:1.15; margin:0 0 .5rem; }
+h2 { font-size:1.3rem; margin:2.5rem 0 .5rem; }
+.lead { font-size:1.2rem; margin:0 0 1.5rem; }
+.btn { display:inline-block; background:var(--btn); color:var(--btnfg); font-weight:600; text-decoration:none; padding:.75rem 1.25rem; border-radius:.5rem; }
+.note, footer { color:var(--soft); font-size:.95rem; }
+a { color:var(--link); }
+a:focus-visible { outline:3px solid var(--link); outline-offset:3px; }
+li { margin:.35rem 0; }
+dl { display:grid; grid-template-columns:max-content 1fr; gap:.5rem 1.25rem; margin:0; }
+dt { font-weight:600; } dd { margin:0; }
+code { overflow-wrap:anywhere; }
+footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; padding-bottom:2rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Next Bus</h1>
+<p class="lead">Live GoDurham arrivals on your Garmin Forerunner 745.</p>
+<p><a class="btn" href="https://github.com/davidbradway/garmin-next-bus/releases/latest/download/NextBus.prg">Download NextBus.prg</a></p>
+<p class="note">Free and open source. <a href="https://github.com/davidbradway/garmin-next-bus/releases">All versions</a></p>
+
+<h2>Install</h2>
+<ol>
+<li>Download <code>NextBus.prg</code> on a computer.</li>
+<li>Connect the watch to the computer by USB. On a Mac you may need an MTP file-transfer app.</li>
+<li>Copy <code>NextBus.prg</code> into the watch's <code>GARMIN/APPS</code> folder.</li>
+<li>Disconnect the watch and open Next Bus.</li>
+</ol>
+
+<h2>Use</h2>
+<dl>
+<dt>START</dt><dd>Add a stop by its four-digit number, or remove the current one</dd>
+<dt>UP / DOWN</dt><dd>Switch between saved stops</dd>
+<dt>BACK</dt><dd>Exit</dd>
+</dl>
+<p>Keep your paired phone nearby, because the watch loads data through it. Saved stops are stored only on the watch.</p>
+<p><strong>sched</strong> means the estimate equals the timetable, so there may be no live tracking for that bus yet.</p>
+<p>Set the watch to Durham time. The minutes are wrong in any other time zone.</p>
+</main>
+<footer>
+<p>Arrival data: <a href="https://godurhamtransit.org/developer-resources">GoDurham</a>. Unofficial; not affiliated with GoDurham or Garmin. <a href="https://github.com/davidbradway/garmin-next-bus">Source code</a> (MIT)</p>
+</footer>
+</body>
+</html>
