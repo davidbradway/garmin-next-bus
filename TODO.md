@@ -31,9 +31,10 @@
 
 ## Repo basics
 
-- [ ] Choose and add a `LICENSE`
-- [ ] Add a `.gitignore` for `out/` and signing keys
-- [ ] Add a build status badge and a screenshot to the README
-- [ ] Add a `CHANGELOG.md`
-- [ ] Add a short `CONTRIBUTING.md` and an issue template
+- [x] Add a `LICENSE` (MIT)
+- [x] Add a `.gitignore` for `out/` and signing keys
+- [x] Add a build status badge to the README
+- [ ] Add a screenshot to the README
+- [x] Add a `CHANGELOG.md`
+- [x] Add a short `CONTRIBUTING.md` and an issue template
 - [ ] Add repo topics

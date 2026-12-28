@@ -1,5 +1,7 @@
 # Next Bus
 
+[![Build](https://github.com/davidbradway/garmin-next-bus/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/davidbradway/garmin-next-bus/actions/workflows/build.yml)
+
 Live GoDurham arrivals on a Garmin Forerunner 745 (Connect IQ).
 
 - **UP / DOWN**: switch between saved stops
@@ -26,3 +28,11 @@ Output goes to `out/`. Each build is signed with a throwaway key.
 
 Arrival data: [GoDurham](https://godurhamtransit.org/developer-resources).
 Unofficial; not affiliated with GoDurham or Garmin.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [to-do list](TODO.md).
+
+## License
+
+[MIT](LICENSE)
