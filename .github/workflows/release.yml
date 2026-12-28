@@ -1,5 +1,6 @@
 name: Release
-# Push a tag such as v0.1.0 to build, test and publish NextBus.prg.
+# Push a tag such as v0.1.0, or publish a release with that new tag on GitHub,
+# to build, test and attach NextBus.prg.
 on:
   push:
     tags: ['v*']
@@ -28,4 +29,11 @@ jobs:
           # Notes: the newest section of the changelog.
           awk '/^## /{n++; next} n==1' CHANGELOG.md > /tmp/notes.md
           printf '\nInstall and use: https://davidbradway.github.io/garmin-next-bus/\n' >> /tmp/notes.md
-          gh release create "$GITHUB_REF_NAME" out/NextBus.prg --repo "$GITHUB_REPOSITORY" --verify-tag --title "Next Bus $GITHUB_REF_NAME" --notes-file /tmp/notes.md
+          export GH_REPO="$GITHUB_REPOSITORY"
+          # The release already exists if the tag was made on GitHub's release page.
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Next Bus $GITHUB_REF_NAME" --notes-file /tmp/notes.md out/NextBus.prg
+          else
+            gh release edit "$GITHUB_REF_NAME" --notes-file /tmp/notes.md
+            gh release upload "$GITHUB_REF_NAME" out/NextBus.prg --clobber
+          fi
