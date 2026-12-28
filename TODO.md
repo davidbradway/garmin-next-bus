@@ -12,7 +12,7 @@
 ## Releases
 
 - [x] Build and attach `NextBus.prg` to a GitHub release when a version tag is pushed
-- [ ] Choose how to sign releases (each build now uses a throwaway key)
+- [x] Sign releases with one permanent key (`GARMIN_SIGNING_KEY` secret)
 - [x] Keep the tag and the version in `manifest.xml` in step
 - [x] Publish the first release, v0.1.0
 

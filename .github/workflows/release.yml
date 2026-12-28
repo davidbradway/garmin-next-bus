@@ -1,28 +1,56 @@
 name: Release
 # Push a tag such as v0.1.0, or publish a release with that new tag on GitHub,
-# to build, test and attach NextBus.prg.
+# to build, test, sign and attach NextBus.prg. Running it by hand from the
+# Actions tab does everything except publish, to check the signing key.
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # Pinned, because this third-party image handles the signing key.
+      IMAGE: ghcr.io/matco/connectiq-tester@sha256:802009faf9d65f4c321c059038272e027a79b120cf932abbb00856ae7cc4204f
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Check the tag matches manifest.xml
+        if: github.ref_type == 'tag'
         run: |
           v=$(grep -oP 'minApiLevel="[^"]*" version="\K[^"]+' manifest.xml)
           if [ "v$v" != "$GITHUB_REF_NAME" ]; then
             echo "Tag $GITHUB_REF_NAME does not match manifest version $v"; exit 1
           fi
       - name: Build and test
-        run: docker run --rm -v "$PWD:/app" -w /app --entrypoint /bin/bash ghcr.io/matco/connectiq-tester:latest scripts/build.sh
+        run: docker run --rm -v "$PWD:/app" -w /app --entrypoint /bin/bash "$IMAGE" scripts/build.sh
+      - name: Sign with the release key
+        env:
+          GARMIN_SIGNING_KEY: ${{ secrets.GARMIN_SIGNING_KEY }}
+        run: |
+          if [ -z "$GARMIN_SIGNING_KEY" ]; then
+            echo "::error::The GARMIN_SIGNING_KEY secret is missing"; exit 1
+          fi
+          umask 077
+          key="$RUNNER_TEMP/release-key.der"
+          trap 'rm -f "$key"' EXIT
+          if ! printf '%s' "$GARMIN_SIGNING_KEY" | base64 -d > "$key" 2>/dev/null \
+              || ! openssl pkey -inform DER -in "$key" -noout 2>/dev/null; then
+            echo "::error::GARMIN_SIGNING_KEY is not a base64 DER private key"; exit 1
+          fi
+          # Public fingerprint: should be the same for every release.
+          echo "Key fingerprint: $(openssl pkey -inform DER -in "$key" -pubout -outform DER | sha256sum | cut -d' ' -f1)"
+          # Replaces the build signed with a throwaway key. No network while the key is readable.
+          sudo rm -f out/NextBus.prg
+          docker run --rm --network none -v "$PWD:/app" -v "$key:/release-key.der:ro" -w /app --entrypoint monkeyc "$IMAGE" \
+            -f monkey.jungle -d fr745 -o out/NextBus.prg -y /release-key.der -r -w -l 1
+          test -s out/NextBus.prg
       - name: Publish
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
