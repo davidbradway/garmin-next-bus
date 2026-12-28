@@ -5,6 +5,7 @@
 - [x] Check `simulator.png` from the latest Actions run
 - [ ] Install `NextBus.prg` on a real Forerunner 745
 - [ ] On the watch: add, switch and remove stops, and compare arrivals with GoDurham's site
+- [ ] On the watch: hold UP while adding a stop, then add a six-digit stop
 - [ ] Try the error cases: phone out of range, wrong stop number, no more buses today
 - [x] Show the right minutes when the watch isn't set to Durham time
 
@@ -27,7 +28,7 @@
 
 ## Stop lookup
 
-- [x] Give people an easy way to find their four-digit stop number (search by name)
+- [x] Give people an easy way to find their stop number (search by name)
 - [x] Link it from the README and the website
 
 ## Repo basics

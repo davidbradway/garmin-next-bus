@@ -76,3 +76,15 @@ function usesRouteIdWhenSignHasNoNumber(logger as Test.Logger) as Boolean {
     Test.assertEqual(Arrivals.routeLabel("10B: Sample", 1012), "10B");
     return true;
 }
+
+(:test)
+function readsFourAndSixDigitStops(logger as Test.Logger) as Boolean {
+    var four = [1, 2, 3, 4] as Array<Number>;
+    Test.assertEqual(StopNumber.value(four), 1234);
+    var six = StopNumber.resize(four, 6);
+    Test.assertEqual(StopNumber.value(six), 123400);
+    six[5] = 9;
+    Test.assertEqual(StopNumber.value(six), 123409);
+    Test.assertEqual(StopNumber.value(StopNumber.resize(six, 4)), 1234);
+    return true;
+}

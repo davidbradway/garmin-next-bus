@@ -12,7 +12,27 @@ function openStopEntry(replaceMenu as Boolean) as Void {
     }
 }
 
-// Four-digit stop number: UP/DOWN change a digit, START moves on, BACK goes back.
+module StopNumber {
+    function value(digits as Array<Number>) as Number {
+        var n = 0;
+        for (var i = 0; i < digits.size(); i++) {
+            n = n * 10 + digits[i];
+        }
+        return n;
+    }
+
+    // Same digits, cut short or filled with zeros to reach the new length.
+    function resize(digits as Array<Number>, length as Number) as Array<Number> {
+        var out = [] as Array<Number>;
+        for (var i = 0; i < length; i++) {
+            out.add(i < digits.size() ? digits[i] : 0);
+        }
+        return out;
+    }
+}
+
+// Stop number entry: UP/DOWN change a digit, START moves on, BACK goes back.
+// Nearly all stops have four digits. Holding UP switches to six and back.
 class StopEntryView extends WatchUi.View {
     private var _digits as Array<Number> = [5, 0, 0, 0] as Array<Number>;
     private var _pos as Number = 0;
@@ -36,13 +56,25 @@ class StopEntryView extends WatchUi.View {
         if (_busy) {
             return;
         }
-        if (_pos < 3) {
+        if (_pos < _digits.size() - 1) {
             _pos++;
         } else {
             _busy = true;
             _status = "Checking...";
             Api.get("Stops/Get/" + number(), false, method(:onStop));
         }
+        WatchUi.requestUpdate();
+    }
+
+    function toggleLength() as Void {
+        if (_busy) {
+            return;
+        }
+        _digits = StopNumber.resize(_digits, _digits.size() == 4 ? 6 : 4);
+        if (_pos >= _digits.size()) {
+            _pos = _digits.size() - 1;
+        }
+        _status = "";
         WatchUi.requestUpdate();
     }
 
@@ -59,7 +91,7 @@ class StopEntryView extends WatchUi.View {
     }
 
     private function number() as Number {
-        return _digits[0] * 1000 + _digits[1] * 100 + _digits[2] * 10 + _digits[3];
+        return StopNumber.value(_digits);
     }
 
     function onStop(code as Number, data) as Void {
@@ -85,17 +117,26 @@ class StopEntryView extends WatchUi.View {
         var h = dc.getHeight();
         var c = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.drawText(w / 2, h * 0.24, Graphics.FONT_SMALL, "Stop number", c);
-        for (var i = 0; i < 4; i++) {
+        var n = _digits.size();
+        var step = w * (n == 4 ? 0.18 : 0.14);
+        var font = Graphics.FONT_NUMBER_MEDIUM;
+        if (dc.getTextWidthInPixels("0", font) > step * 0.9) {
+            font = Graphics.FONT_NUMBER_MILD;
+        }
+        for (var i = 0; i < n; i++) {
             dc.setColor(i == _pos ? Graphics.COLOR_YELLOW : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            var x = w * (0.23 + 0.18 * i);
-            dc.drawText(x, h * 0.5, Graphics.FONT_NUMBER_MEDIUM, _digits[i].toString(), c);
+            var x = w / 2 + step * (i - (n - 1) / 2.0);
+            dc.drawText(x, h * 0.5, font, _digits[i].toString(), c);
             if (i == _pos) {
-                dc.fillRectangle(x - w * 0.07, h * 0.66, w * 0.14, 4);
+                dc.fillRectangle(x - step * 0.4, h * 0.66, step * 0.8, 4);
             }
         }
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        var hint = _status.length() > 0 ? _status : (_pos < 3 ? "START: next" : "START: save");
-        dc.drawText(w / 2, h * 0.8, Graphics.FONT_XTINY, hint, c);
+        var hint = _status.length() > 0 ? _status : (_pos < n - 1 ? "START: next" : "START: save");
+        dc.drawText(w / 2, h * 0.78, Graphics.FONT_XTINY, hint, c);
+        if (!_busy) {
+            dc.drawText(w / 2, h * 0.88, Graphics.FONT_XTINY, n == 4 ? "Hold UP: 6 digits" : "Hold UP: 4 digits", c);
+        }
     }
 }
 
@@ -114,6 +155,12 @@ class StopEntryDelegate extends WatchUi.BehaviorDelegate {
 
     function onNextPage() as Boolean {
         _view.change(-1);
+        return true;
+    }
+
+    // Holding UP is the menu button on five-button watches.
+    function onMenu() as Boolean {
+        _view.toggleLength();
         return true;
     }
 

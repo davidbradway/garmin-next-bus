@@ -28,7 +28,7 @@ label { display:block; font-weight:600; margin-bottom:.35rem; }
 input { width:100%; font:inherit; color:inherit; background:transparent; border:1px solid var(--soft); border-radius:.5rem; padding:.65rem .8rem; }
 input:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
 #stops { list-style:none; margin:0; padding:0; }
-#stops li { display:grid; grid-template-columns:3.75rem 1fr auto; gap:.75rem; align-items:baseline; margin:0; padding:.6rem 0; border-bottom:1px solid var(--line); }
+#stops li { display:grid; grid-template-columns:4.75rem 1fr auto; gap:.75rem; align-items:baseline; margin:0; padding:.6rem 0; border-bottom:1px solid var(--line); }
 #stops b { font-size:1.2rem; font-variant-numeric:tabular-nums; }
 footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; padding-bottom:2rem; }
 </style>
@@ -58,7 +58,8 @@ footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; pa
 
 <h2>Use</h2>
 <dl>
-<dt>START</dt><dd>Add a stop by its <a href="#find">four-digit number</a>, or remove the current one</dd>
+<dt>START</dt><dd>Add a stop by its <a href="#find">number</a>, or remove the current one</dd>
+<dt>Hold UP</dt><dd>While entering a number, switch between four and six digits</dd>
 <dt>UP / DOWN</dt><dd>Switch between saved stops</dd>
 <dt>BACK</dt><dd>Exit</dd>
 </dl>
@@ -91,8 +92,8 @@ footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; pa
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (all) {
-      // The watch only takes four-digit numbers.
-      stops = all.filter(function (s) { return s.StopId >= 1000 && s.StopId <= 9999; }).map(function (s) {
+      // The watch takes four- or six-digit numbers.
+      stops = all.filter(function (s) { return /^(\d{4}|\d{6})$/.test(s.StopId); }).map(function (s) {
         return { id: s.StopId, name: s.Name, lat: s.Latitude, lon: s.Longitude, words: words(s.Name).concat(String(s.StopId)) };
       }).sort(function (a, b) { return a.name.localeCompare(b.name) || a.id - b.id; });
     }).catch(function () { stops = null; }).then(function () {
