@@ -51,3 +51,26 @@ function rejectsOtherReplies(logger as Test.Logger) as Boolean {
     Test.assert(Arrivals.epoch("/Date()/") == null);
     return true;
 }
+
+(:test)
+function usesRouteIdWhenSignHasNoNumber(logger as Test.Logger) as Boolean {
+    var list = Arrivals.fromJson([{ "RouteDirections" => [{ "RouteId" => 7, "Departures" => [{
+        "EDT" => "/Date(1798421400000-0500)/",
+        "EDTLocalTime" => "2026-12-27T20:30:00", "SDTLocalTime" => "2026-12-27T20:30:00",
+        "Trip" => { "InternetServiceDesc" => "Sample HS" }
+    }] }] }]);
+    Test.assert(list != null);
+    Test.assertEqual((list as Array<Arrival>)[0].route, "7");
+
+    var dep = "{\"EDT\":\"\\/Date(1798421400000-0500)\\/\",\"EDTLocalTime\":\"2026-12-27T20:30:00\","
+        + "\"SDTLocalTime\":\"2026-12-27T20:30:00\",\"Trip\":{\"InternetServiceDesc\":\"Sample HS\"}}";
+    list = Arrivals.fromText("[{\"RouteDirections\":["
+        + "{\"Departures\":[" + dep + "],\"RouteId\":7,\"RouteRecordId\":1},"
+        + "{\"Departures\":[" + dep + "],\"RouteId\":12,\"RouteRecordId\":2}]}]");
+    Test.assert(list != null);
+    var l = list as Array<Arrival>;
+    Test.assertEqual(l.size(), 2);
+    Test.assertEqual(l[0].route, "7");
+    Test.assertEqual(l[1].route, "12");
+    return true;
+}

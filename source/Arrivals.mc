@@ -46,16 +46,20 @@ module Arrivals {
         return (s.substring(open + 1, open + 11) as String).toNumber();
     }
 
-    // "10B: Sample Rd" -> "10B"
-    function routeLabel(sign as String) as String {
+    // "10B: Sample Rd" -> "10B". Some signs have no number ("Riverside HS"), so
+    // those use the route id.
+    function routeLabel(sign as String, routeId) as String {
         var colon = sign.find(":");
         if (colon != null && colon > 0 && colon <= 5) {
             return sign.substring(0, colon) as String;
         }
+        if (routeId instanceof Number) {
+            return routeId.toString();
+        }
         return sign.length() > 5 ? sign.substring(0, 5) as String : sign;
     }
 
-    function make(edt, edtLocal, sdtLocal, sign) as Arrival? {
+    function make(edt, edtLocal, sdtLocal, sign, routeId) as Arrival? {
         if (!(edt instanceof String) || !(sign instanceof String)) {
             return null;
         }
@@ -66,7 +70,7 @@ module Arrivals {
         var estimated = (edtLocal instanceof String) ? wallClock(edtLocal) : null;
         var planned = (sdtLocal instanceof String) ? wallClock(sdtLocal) : null;
         var late = (estimated == null || planned == null) ? 0 : estimated - planned;
-        return new Arrival(routeLabel(sign), due, late);
+        return new Arrival(routeLabel(sign, routeId), due, late);
     }
 
     function insertSorted(list as Array<Arrival>, item as Arrival?) as Void {
@@ -92,6 +96,7 @@ module Arrivals {
             return null;
         }
         for (var i = 0; i < dirs.size(); i++) {
+            var routeId = (dirs[i] as Dictionary)["RouteId"];
             var deps = (dirs[i] as Dictionary)["Departures"];
             if (!(deps instanceof Array)) {
                 continue;
@@ -100,7 +105,7 @@ module Arrivals {
                 var dep = deps[j] as Dictionary;
                 var trip = dep["Trip"];
                 var sign = (trip instanceof Dictionary) ? trip["InternetServiceDesc"] : null;
-                insertSorted(out, make(dep["EDT"], dep["EDTLocalTime"], dep["SDTLocalTime"], sign));
+                insertSorted(out, make(dep["EDT"], dep["EDTLocalTime"], dep["SDTLocalTime"], sign, routeId));
             }
         }
         return out;
@@ -111,19 +116,41 @@ module Arrivals {
         if (text.find("\"RouteDirections\"") == null) {
             return null;
         }
-        var edt = valuesOf(text, "EDT");
-        var edtLocal = valuesOf(text, "EDTLocalTime");
-        var sdtLocal = valuesOf(text, "SDTLocalTime");
-        var sign = valuesOf(text, "InternetServiceDesc");
-        if (edt.size() != edtLocal.size() || edt.size() != sdtLocal.size()
-                || edt.size() != sign.size()) {
-            return null;
-        }
         var out = [] as Array<Arrival>;
-        for (var i = 0; i < edt.size(); i++) {
-            insertSorted(out, make(edt[i], edtLocal[i], sdtLocal[i], sign[i]));
+        // One piece of text per direction. Its RouteId follows its departures.
+        var needle = "\"Departures\":";
+        var rest = text;
+        var at = rest.find(needle);
+        while (at != null) {
+            rest = rest.substring(at + needle.length(), rest.length()) as String;
+            at = rest.find(needle);
+            var part = at == null ? rest : rest.substring(0, at) as String;
+            var edt = valuesOf(part, "EDT");
+            var edtLocal = valuesOf(part, "EDTLocalTime");
+            var sdtLocal = valuesOf(part, "SDTLocalTime");
+            var sign = valuesOf(part, "InternetServiceDesc");
+            if (edt.size() != edtLocal.size() || edt.size() != sdtLocal.size()
+                    || edt.size() != sign.size()) {
+                return null;
+            }
+            var routeId = numberOf(part, "RouteId");
+            for (var i = 0; i < edt.size(); i++) {
+                insertSorted(out, make(edt[i], edtLocal[i], sdtLocal[i], sign[i], routeId));
+            }
         }
         return out;
+    }
+
+    // The first number stored under "key", or null.
+    function numberOf(text as String, key as String) as Number? {
+        var needle = "\"" + key + "\":";
+        var at = text.find(needle);
+        if (at == null) {
+            return null;
+        }
+        var rest = text.substring(at + needle.length(), text.length()) as String;
+        var end = rest.find(",");
+        return end == null ? null : (rest.substring(0, end) as String).toNumber();
     }
 
     // Every value of "key" in order; null where the value isn't a string.
