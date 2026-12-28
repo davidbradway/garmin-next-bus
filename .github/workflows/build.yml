@@ -1,0 +1,28 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the live GoDurham reply
+        continue-on-error: true
+        run: |
+          for p in StopDepartures/Get/5178 Stops/Get/5178; do
+            curl -sS -m 20 -D - -H 'Accept: application/json' "https://godurham.rideralerts.com/InfoPoint/rest/$p" | head -c 1500; echo
+          done
+      - name: Build, test, screenshot
+        run: docker run --rm -v "$PWD:/app" -w /app --entrypoint /bin/bash ghcr.io/matco/connectiq-tester:latest scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NextBus
+          path: out/
