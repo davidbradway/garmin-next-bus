@@ -14,7 +14,7 @@
 - [x] Build and attach `NextBus.prg` to a GitHub release when a version tag is pushed
 - [ ] Choose how to sign releases (each build now uses a throwaway key)
 - [x] Keep the tag and the version in `manifest.xml` in step
-- [ ] Publish the first release, v0.1.0, after testing on the watch
+- [x] Publish the first release, v0.1.0
 
 ## Website (GitHub Pages)
 
