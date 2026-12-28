@@ -129,7 +129,7 @@ class ArrivalsView extends WatchUi.View {
 
         var top = y + sh * 2 + 4;
         var rowH = (foot - sh / 2 - top) / 3;
-        var now = Arrivals.nowWallClock();
+        var now = Time.now().value();
         var shown = 0;
         for (var i = 0; i < list.size() && shown < 3; i++) {
             if (list[i].due < now - 30) {

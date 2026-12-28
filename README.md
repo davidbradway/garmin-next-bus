@@ -4,6 +4,8 @@
 
 Live GoDurham arrivals on a Garmin Forerunner 745 (Connect IQ).
 
+Website: <https://davidbradway.github.io/garmin-next-bus/>
+
 - **UP / DOWN**: switch between saved stops
 - **START**: add a stop by its four-digit number, or remove the current one
 - **BACK**: exit

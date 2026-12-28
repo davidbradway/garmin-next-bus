@@ -4,10 +4,12 @@ import Toybox.Test;
 (:test)
 function readsLateBusFromJson(logger as Test.Logger) as Boolean {
     var dep = {
+        "EDT" => "/Date(1798422027000-0500)/",
         "EDTLocalTime" => "2026-12-27T20:40:27", "SDTLocalTime" => "2026-12-27T20:39:00",
         "Trip" => { "InternetServiceDesc" => "1: Sample" }
     };
     var sooner = {
+        "EDT" => "/Date(1798421400000-0500)/",
         "EDTLocalTime" => "2026-12-27T20:30:00", "SDTLocalTime" => "2026-12-27T20:30:00",
         "Trip" => { "InternetServiceDesc" => "10B: Sample" }
     };
@@ -20,21 +22,23 @@ function readsLateBusFromJson(logger as Test.Logger) as Boolean {
     Test.assertEqual(l[0].route, "10B");
     Test.assertEqual(l[1].route, "1");
     Test.assertEqual(l[1].late, 87);
-    Test.assertEqual(l[1].due - l[0].due, 627);
+    Test.assertEqual(l[0].due, 1798421400);
+    Test.assertEqual(l[1].due, 1798422027);
     return true;
 }
 
 (:test)
 function readsSameThingFromText(logger as Test.Logger) as Boolean {
     var text = "[{\"RouteDirections\":[{\"Departures\":["
-        + "{\"EDTLocalTime\":\"2026-12-28T00:01:00\",\"SDTLocalTime\":\"2026-12-27T23:59:00\",\"Trip\":{\"InternetServiceDesc\":\"1: Sample\"}},"
-        + "{\"EDTLocalTime\":null,\"SDTLocalTime\":\"2026-12-27T23:59:00\",\"Trip\":{\"InternetServiceDesc\":\"1: Sample\"}}"
+        + "{\"EDT\":\"\\/Date(1798434060000-0500)\\/\",\"EDTLocalTime\":\"2026-12-28T00:01:00\",\"SDTLocalTime\":\"2026-12-27T23:59:00\",\"Trip\":{\"InternetServiceDesc\":\"1: Sample\"}},"
+        + "{\"EDT\":null,\"EDTLocalTime\":null,\"SDTLocalTime\":\"2026-12-27T23:59:00\",\"Trip\":{\"InternetServiceDesc\":\"1: Sample\"}}"
         + "]}]}]";
     var list = Arrivals.fromText(text);
     Test.assert(list != null);
     var l = list as Array<Arrival>;
     Test.assertEqual(l.size(), 1);
     Test.assertEqual(l[0].route, "1");
+    Test.assertEqual(l[0].due, 1798434060);
     Test.assertEqual(l[0].late, 120);
     return true;
 }
@@ -44,5 +48,6 @@ function rejectsOtherReplies(logger as Test.Logger) as Boolean {
     Test.assert(Arrivals.fromJson(null) == null);
     Test.assert(Arrivals.fromJson({}) == null);
     Test.assert(Arrivals.fromText("<html>") == null);
+    Test.assert(Arrivals.epoch("/Date()/") == null);
     return true;
 }

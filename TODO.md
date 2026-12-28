@@ -6,7 +6,7 @@
 - [ ] Install `NextBus.prg` on a real Forerunner 745
 - [ ] On the watch: add, switch and remove stops, and compare arrivals with GoDurham's site
 - [ ] Try the error cases: phone out of range, wrong stop number, no more buses today
-- [ ] Decide what to do when the watch isn't set to Durham time (minutes are wrong today)
+- [x] Show the right minutes when the watch isn't set to Durham time
 
 ## Releases
 
@@ -23,7 +23,7 @@
 - [x] Include the install and use instructions from the README
 - [ ] Add a screenshot
 - [x] Link the site from the repo's website field
-- [ ] Link the site from the README
+- [x] Link the site from the README
 
 ## Stop lookup
 

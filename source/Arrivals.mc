@@ -4,7 +4,7 @@ import Toybox.Time.Gregorian;
 
 class Arrival {
     var route as String;
-    var due as Number;    // estimated departure, seconds, Durham wall-clock
+    var due as Number;    // estimated departure, seconds since 1970 (UTC)
     var late as Number;   // seconds behind schedule (negative = early)
 
     function initialize(route_ as String, due_ as Number, late_ as Number) {
@@ -15,8 +15,8 @@ class Arrival {
 }
 
 module Arrivals {
-    // The service reports Durham wall-clock times with no zone. Both those and
-    // the watch's clock are converted the same way, so only differences matter.
+    // Durham wall-clock time with no zone. Only good for the difference between
+    // two such times; use epoch() to compare with the watch's clock.
     function wallClock(s as String) as Number? {
         if (s.length() < 19) {
             return null;
@@ -36,12 +36,14 @@ module Arrivals {
         }).value();
     }
 
-    function nowWallClock() as Number {
-        var t = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        return Gregorian.moment({
-            :year => t.year as Number, :month => t.month as Number, :day => t.day as Number,
-            :hour => t.hour, :minute => t.min, :second => t.sec
-        }).value();
+    // "/Date(1798423740000-0500)/" -> 1798423740, a true time in any zone.
+    // The milliseconds are cut off as text because they overflow a Number.
+    function epoch(s as String) as Number? {
+        var open = s.find("(");
+        if (open == null || s.length() < open + 14) {
+            return null;
+        }
+        return (s.substring(open + 1, open + 11) as String).toNumber();
     }
 
     // "10B: Sample Rd" -> "10B"
@@ -53,16 +55,18 @@ module Arrivals {
         return sign.length() > 5 ? sign.substring(0, 5) as String : sign;
     }
 
-    function make(edt, sdt, sign) as Arrival? {
+    function make(edt, edtLocal, sdtLocal, sign) as Arrival? {
         if (!(edt instanceof String) || !(sign instanceof String)) {
             return null;
         }
-        var due = wallClock(edt);
+        var due = epoch(edt);
         if (due == null) {
             return null;
         }
-        var planned = (sdt instanceof String) ? wallClock(sdt) : null;
-        return new Arrival(routeLabel(sign), due, planned == null ? 0 : due - planned);
+        var estimated = (edtLocal instanceof String) ? wallClock(edtLocal) : null;
+        var planned = (sdtLocal instanceof String) ? wallClock(sdtLocal) : null;
+        var late = (estimated == null || planned == null) ? 0 : estimated - planned;
+        return new Arrival(routeLabel(sign), due, late);
     }
 
     function insertSorted(list as Array<Arrival>, item as Arrival?) as Void {
@@ -96,7 +100,7 @@ module Arrivals {
                 var dep = deps[j] as Dictionary;
                 var trip = dep["Trip"];
                 var sign = (trip instanceof Dictionary) ? trip["InternetServiceDesc"] : null;
-                insertSorted(out, make(dep["EDTLocalTime"], dep["SDTLocalTime"], sign));
+                insertSorted(out, make(dep["EDT"], dep["EDTLocalTime"], dep["SDTLocalTime"], sign));
             }
         }
         return out;
@@ -107,15 +111,17 @@ module Arrivals {
         if (text.find("\"RouteDirections\"") == null) {
             return null;
         }
-        var edt = valuesOf(text, "EDTLocalTime");
-        var sdt = valuesOf(text, "SDTLocalTime");
+        var edt = valuesOf(text, "EDT");
+        var edtLocal = valuesOf(text, "EDTLocalTime");
+        var sdtLocal = valuesOf(text, "SDTLocalTime");
         var sign = valuesOf(text, "InternetServiceDesc");
-        if (edt.size() != sdt.size() || edt.size() != sign.size()) {
+        if (edt.size() != edtLocal.size() || edt.size() != sdtLocal.size()
+                || edt.size() != sign.size()) {
             return null;
         }
         var out = [] as Array<Arrival>;
         for (var i = 0; i < edt.size(); i++) {
-            insertSorted(out, make(edt[i], sdt[i], sign[i]));
+            insertSorted(out, make(edt[i], edtLocal[i], sdtLocal[i], sign[i]));
         }
         return out;
     }
