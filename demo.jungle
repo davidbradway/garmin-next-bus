@@ -1,0 +1,4 @@
+# Simulator build: preloads one public sample stop for screenshots.
+project.manifest = manifest.xml
+base.sourcePath = source
+base.excludeAnnotations = release
