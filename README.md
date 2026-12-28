@@ -6,6 +6,8 @@ Live GoDurham arrivals on a Garmin Forerunner 745 (Connect IQ).
 
 Website: <https://davidbradway.github.io/garmin-next-bus/>
 
+<img src="docs/screenshot.png" width="240" alt="Next Bus on a Forerunner 745, listing the next three route 1 buses at Club Blvd at Northgate Mall: 5 minutes (2 late), 32 minutes and 62 minutes">
+
 - **UP / DOWN**: switch between saved stops
 - **START**: add a stop by its four-digit number, or remove the current one
 - **BACK**: exit

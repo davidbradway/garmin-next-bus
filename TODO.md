@@ -2,7 +2,7 @@
 
 ## Test
 
-- [ ] Check `simulator.png` from the latest Actions run
+- [x] Check `simulator.png` from the latest Actions run
 - [ ] Install `NextBus.prg` on a real Forerunner 745
 - [ ] On the watch: add, switch and remove stops, and compare arrivals with GoDurham's site
 - [ ] Try the error cases: phone out of range, wrong stop number, no more buses today
@@ -21,7 +21,7 @@
 - [x] Make a page with a download link for the latest release (`docs/index.html`)
 - [x] Turn on GitHub Pages: <https://davidbradway.github.io/garmin-next-bus/>
 - [x] Include the install and use instructions from the README
-- [ ] Add a screenshot
+- [x] Add a screenshot
 - [x] Link the site from the repo's website field
 - [x] Link the site from the README
 
@@ -36,7 +36,7 @@
 - [x] Add a `LICENSE` (MIT)
 - [x] Add a `.gitignore` for `out/` and signing keys
 - [x] Add a build status badge to the README
-- [ ] Add a screenshot to the README
+- [x] Add a screenshot to the README
 - [x] Add a `CHANGELOG.md`
 - [x] Add a short `CONTRIBUTING.md` and an issue template
 - [x] Add repo topics
