@@ -10,7 +10,10 @@ openssl pkcs8 -topk8 -inform PEM -outform DER -in /tmp/key.pem -out /tmp/key.der
 set -e
 monkeyc -f monkey.jungle -d $D -o out/DurhamBusTimes.prg -y /tmp/key.der -r -w -l 1
 monkeyc -f monkey.jungle -d $D -o /tmp/test.prg -y /tmp/key.der -t -l 1
-monkeyc -e -f monkey.jungle -o /tmp/all.iq -y /tmp/key.der -r -w -l 1
+monkeyc -e -f monkey.jungle -o /tmp/all.iq -y /tmp/key.der -r -w -l 1 2>&1 | tee /tmp/iq.log
+test "${PIPESTATUS[0]}" = 0
+# A watch that wants another icon size: add it to scripts/launcher_icons.py.
+if grep "launcher icon" /tmp/iq.log; then exit 1; fi
 SCREENS="fr255s fr745 fr255 fenix7x fr265s fr265 fr965"
 for s in $SCREENS; do monkeyc -f demo.jungle -d $s -o /tmp/demo-$s.prg -y /tmp/key.der -l 1; done
 set +e
