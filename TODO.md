@@ -3,7 +3,7 @@
 ## Test
 
 - [x] Check `simulator.png` from the latest Actions run
-- [x] Install `NextBus.prg` on a real Forerunner 745
+- [x] Install `DurhamBusTimes.prg` on a real Forerunner 745
 - [ ] Have at least one other person test it, and record their watch model
 - [ ] On the watch: add, switch and remove stops, and compare arrivals with GoDurham's site
 - [ ] On the watch: hold UP while adding a stop, then add a six-digit stop
@@ -12,7 +12,7 @@
 
 ## Releases
 
-- [x] Build and attach `NextBus.prg` to a GitHub release when a version tag is pushed
+- [x] Build and attach `DurhamBusTimes.prg` to a GitHub release when a version tag is pushed
 - [x] Sign releases with one permanent key (`GARMIN_SIGNING_KEY` secret)
 - [x] Keep the tag and the version in `manifest.xml` in step
 - [x] Publish the first release, v0.1.0

@@ -8,7 +8,7 @@ mkdir -p out
 openssl genrsa -out /tmp/key.pem 4096 2>/dev/null
 openssl pkcs8 -topk8 -inform PEM -outform DER -in /tmp/key.pem -out /tmp/key.der -nocrypt
 set -e
-monkeyc -f monkey.jungle -d $D -o out/NextBus.prg -y /tmp/key.der -r -w -l 1
+monkeyc -f monkey.jungle -d $D -o out/DurhamBusTimes.prg -y /tmp/key.der -r -w -l 1
 monkeyc -f monkey.jungle -d $D -o /tmp/test.prg -y /tmp/key.der -t -l 1
 monkeyc -e -f monkey.jungle -o /tmp/all.iq -y /tmp/key.der -r -w -l 1
 SCREENS="fr255s fr745 fr255 fenix7x fr265s fr265 fr965"
