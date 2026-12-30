@@ -27,16 +27,18 @@ tracking for that bus yet.
 
 ## Install
 
-The download below is for the **Forerunner 745 only**. Each watch model needs its
-own file.
+Each watch model needs its own file.
 
-1. Download [NextBus.prg](https://github.com/davidbradway/garmin-next-bus/releases/latest/download/NextBus.prg)
-   on a computer.
+1. On a computer, download the file for your watch:
+   - **Forerunner 745**: [DurhamBusTimes.prg](https://github.com/davidbradway/garmin-next-bus/releases/latest/download/DurhamBusTimes.prg)
+   - **Other watches** in [manifest.xml](manifest.xml): `DurhamBusTimes-<model>.prg`
+     from the [latest release](https://github.com/davidbradway/garmin-next-bus/releases/latest), such as `DurhamBusTimes-fenix7.prg`.
+     These are not yet tried on real watches.
 2. Connect the watch by USB. It shows up as a media device (MTP), not a USB drive.
    - **Windows**: no extra software. Open the watch under **This PC**.
    - **Mac**: install an MTP app such as [OpenMTP](https://openmtp.ganeshrvel.com/),
      and quit Garmin Express first.
-3. Copy `NextBus.prg` into the watch's `GARMIN/APPS` folder.
+3. Copy the `.prg` file into the watch's `GARMIN/APPS` folder.
 4. Unplug the watch, press START on the watch face and look for **Durham Bus Times**.
 
 If the watch only charges, try another USB port, then check that its USB mode is

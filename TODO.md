@@ -16,8 +16,8 @@
 - [x] Sign releases with one permanent key (`GARMIN_SIGNING_KEY` secret)
 - [x] Keep the tag and the version in `manifest.xml` in step
 - [x] Publish the first release, v0.1.0
-- [ ] Release workflow: export a signed `.iq` for the Connect IQ store
-- [ ] Release workflow: build a `.prg` for each watch a tester has
+- [x] Release workflow: export a signed `.iq` for the Connect IQ store
+- [x] Release workflow: build a `.prg` for each watch in the manifest
 - [ ] Back up the signing key outside GitHub
 - [ ] Release 1.0.0 and submit it to the Connect IQ store
 
