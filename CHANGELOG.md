@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- Renamed from Next Bus to Durham Bus Times
+- Builds for more five-button Forerunner, fēnix and epix watches, not yet tried on real ones
+- Added privacy, data license and no-support notes
+
 ## 0.1.0 (2026-12-28)
 
 - Live GoDurham arrivals for saved stops on the Forerunner 745

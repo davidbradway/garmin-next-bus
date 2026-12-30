@@ -12,7 +12,7 @@ labels: bug
 
 **Watch model and firmware version**
 
-**Next Bus version**
+**App version**
 
 You don't need to share your stop number. Leave it out if it shows where you
 live or work.

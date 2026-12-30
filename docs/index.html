@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Next Bus for Garmin</title>
-<meta name="description" content="Live GoDurham bus arrivals on a Garmin Forerunner 745.">
+<title>Durham Bus Times for Garmin</title>
+<meta name="description" content="Live GoDurham bus arrivals on a Garmin watch.">
 <style>
 :root { color-scheme: light dark; --bg:#fff; --fg:#1b1f23; --soft:#59636e; --line:#d5dae0; --btn:#0b5c3b; --btnfg:#fff; --link:#0b5c3b; }
 @media (prefers-color-scheme: dark) { :root { --bg:#14171a; --fg:#eceff1; --soft:#a5afb8; --line:#343a40; --btn:#ffd21f; --btnfg:#14171a; --link:#ffd21f; } }
@@ -36,11 +36,12 @@ footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; pa
 </head>
 <body>
 <main>
-<h1>Next Bus</h1>
-<p class="lead">Live GoDurham arrivals on your Garmin Forerunner 745.</p>
-<p><a class="btn" href="https://github.com/davidbradway/garmin-next-bus/releases/latest/download/NextBus.prg">Download NextBus.prg</a></p>
+<h1>Durham Bus Times</h1>
+<p class="lead">Live GoDurham arrivals on your Garmin watch.</p>
+<p><a class="btn" href="https://github.com/davidbradway/garmin-next-bus/releases/latest/download/NextBus.prg">Download for Forerunner 745</a></p>
+<p>Have a different Garmin? Other five-button Forerunner, fēnix and epix watches need testers. <a href="https://github.com/davidbradway/garmin-next-bus/issues/new">Say which model you have</a>.</p>
 <p class="note">Free and open source. <a href="https://github.com/davidbradway/garmin-next-bus/releases">All versions</a></p>
-<img class="shot" src="screenshot.png" width="331" height="491" alt="Next Bus on a Forerunner 745, listing the next three route 1 buses at Club Blvd at Northgate Mall: 5 minutes (2 late), 32 minutes and 62 minutes">
+<img class="shot" src="screenshot.png" width="331" height="491" alt="The app on a Forerunner 745, listing the next three route 1 buses at Club Blvd at Northgate Mall: 5 minutes (2 late), 32 minutes and 62 minutes">
 
 <h2 id="find">Find your stop number</h2>
 <label for="q">Street, place or stop number</label>
@@ -58,7 +59,7 @@ footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; pa
 <li><strong>Mac:</strong> install an MTP app such as <a href="https://openmtp.ganeshrvel.com/">OpenMTP</a>, and quit Garmin Express first.</li>
 </ul></li>
 <li>Copy <code>NextBus.prg</code> into the watch's <code>GARMIN/APPS</code> folder.</li>
-<li>Unplug the watch, press START on the watch face and look for <strong>Next Bus</strong>.</li>
+<li>Unplug the watch, press START on the watch face and look for <strong>Durham Bus Times</strong>.</li>
 </ol>
 <p class="note">If the watch only charges, try another USB port, then check that its USB mode is set to MTP in the system settings. The file may disappear from <code>APPS</code> once the watch has installed it; that is normal.</p>
 
@@ -71,9 +72,17 @@ footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; pa
 </dl>
 <p>Keep your paired phone nearby, because the watch loads data through it. Saved stops are stored only on the watch.</p>
 <p><strong>sched</strong> means the estimate equals the timetable, so there may be no live tracking for that bus yet.</p>
+
+<h2 id="privacy">Privacy</h2>
+<p>The app has no accounts, ads or tracking, and its developer receives no data from it. Your saved stops stay on the watch.</p>
+<p>To load arrivals, it sends the stop number through your phone to GoDurham's arrivals service, which, like any web service, can see the request and the internet address it came from. The stop search on this page loads the stop list from GoDurham in the same way, and the search itself runs in your browser. This site is hosted by GitHub Pages. Garmin, GitHub and GoDurham have their own privacy policies.</p>
+
+<h2 id="support">No support, no warranty</h2>
+<p>This is a free hobby project, provided as is. There is no promise of support, fixes, updates or continued availability. You can report a problem as a <a href="https://github.com/davidbradway/garmin-next-bus/issues">GitHub issue</a>, but it may not get a reply.</p>
+<p>Arrival times can be wrong or missing, so don't rely on them for a trip you can't miss.</p>
 </main>
 <footer>
-<p>Arrival data: <a href="https://godurhamtransit.org/developer-resources">GoDurham</a>. Unofficial; not affiliated with GoDurham or Garmin. <a href="https://github.com/davidbradway/garmin-next-bus">Source code</a> (MIT)</p>
+<p>Arrival data: <a href="https://godurhamtransit.org/developer-resources/">GoDurham</a>, licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, selected and reformatted. Unofficial; not affiliated with or endorsed by GoDurham or Garmin. <a href="https://github.com/davidbradway/garmin-next-bus">Source code</a> (MIT)</p>
 </footer>
 <script>
 (function () {
