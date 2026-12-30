@@ -2,7 +2,7 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-class NextBusApp extends Application.AppBase {
+class DurhamBusTimesApp extends Application.AppBase {
     function initialize() {
         AppBase.initialize();
     }

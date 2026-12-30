@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-30)
 
-- Renamed from Next Bus to Durham Bus Times
+- Renamed to Durham Bus Times
 - Builds for more five-button Forerunner, fēnix and epix watches, not yet tried on real ones
 - Added privacy, data license and no-support notes
 - Releases attach a signed file for each watch and a `.iq` for the Connect IQ store; the Forerunner 745 file is now `DurhamBusTimes.prg`
