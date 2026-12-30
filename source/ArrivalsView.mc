@@ -94,7 +94,7 @@ class ArrivalsView extends WatchUi.View {
         var h = dc.getHeight();
         var stops = StopStore.all();
         if (stops.size() == 0) {
-            message(dc, "Next Bus\n\nPress START\nto add a stop");
+            message(dc, "Durham\nBus Times\n\nPress START\nto add a stop");
             return;
         }
 
@@ -216,7 +216,7 @@ class ArrivalsDelegate extends WatchUi.BehaviorDelegate {
             openStopEntry(false);
             return true;
         }
-        var menu = new WatchUi.Menu2({ :title => "Next Bus" });
+        var menu = new WatchUi.Menu2({ :title => "Durham Bus Times" });
         menu.addItem(new WatchUi.MenuItem("Add stop", null, "add", null));
         menu.addItem(new WatchUi.MenuItem("Remove this stop", null, "remove", null));
         WatchUi.pushView(menu, new StopMenuDelegate(), WatchUi.SLIDE_LEFT);

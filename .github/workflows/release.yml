@@ -1,7 +1,9 @@
 name: Release
-# Push a tag such as v0.1.0, or publish a release with that new tag on GitHub,
-# to build, test, sign and attach NextBus.prg. Running it by hand from the
-# Actions tab does everything except publish, to check the signing key.
+# Push a tag such as v0.2.0, or publish a release with that new tag on GitHub,
+# to build, test, sign and attach Durham Bus Times: DurhamBusTimes.prg for the
+# Forerunner 745, DurhamBusTimes-<watch>.prg for every other watch in
+# manifest.xml, and DurhamBusTimes.iq for the Connect IQ store. Running it by
+# hand from the Actions tab does everything except publish, to check the key.
 on:
   push:
     tags: ['v*']
@@ -11,7 +13,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       # Pinned, because this third-party image handles the signing key.
       IMAGE: ghcr.io/matco/connectiq-tester@sha256:802009faf9d65f4c321c059038272e027a79b120cf932abbb00856ae7cc4204f
@@ -44,11 +46,28 @@ jobs:
           fi
           # Public fingerprint: should be the same for every release.
           echo "Key fingerprint: $(openssl pkey -inform DER -in "$key" -pubout -outform DER | sha256sum | cut -d' ' -f1)"
-          # Replaces the build signed with a throwaway key. No network while the key is readable.
-          sudo rm -f out/NextBus.prg
-          docker run --rm --network none -v "$PWD:/app" -v "$key:/release-key.der:ro" -w /app --entrypoint monkeyc "$IMAGE" \
-            -f monkey.jungle -d fr745 -o out/NextBus.prg -y /release-key.der -r -w -l 1
-          test -s out/NextBus.prg
+          # Every watch in the manifest; fr745 keeps the plain name.
+          devices=$(grep -oP '<iq:product id="\K[^"]+' manifest.xml | tr '\n' ' ')
+          case " $devices " in *" fr745 "*) ;; *) echo "::error::fr745 is not in manifest.xml"; exit 1;; esac
+          # A fresh folder, so no build signed with a throwaway key is attached.
+          # No network while the key is readable.
+          mkdir -p dist
+          docker run --rm --network none -e DEVICES="$devices" -v "$PWD:/app" -v "$key:/release-key.der:ro" -w /app --entrypoint /bin/bash "$IMAGE" -c '
+            set -e
+            for d in $DEVICES; do
+              if [ "$d" = fr745 ]; then o=dist/DurhamBusTimes.prg; else o=dist/DurhamBusTimes-$d.prg; fi
+              echo "Building $o"
+              monkeyc -f monkey.jungle -d "$d" -o "$o" -y /release-key.der -r -w -l 1
+            done
+            # Store upload: one signed package for every watch in the manifest.
+            monkeyc -e -f monkey.jungle -o dist/DurhamBusTimes.iq -y /release-key.der -r -w -l 1
+          '
+          for d in $devices; do
+            if [ "$d" = fr745 ]; then o=dist/DurhamBusTimes.prg; else o=dist/DurhamBusTimes-$d.prg; fi
+            test -s "$o"
+          done
+          test -s dist/DurhamBusTimes.iq
+          ls -l dist/*.prg dist/*.iq
       - name: Publish
         if: github.ref_type == 'tag'
         env:
@@ -60,8 +79,8 @@ jobs:
           export GH_REPO="$GITHUB_REPOSITORY"
           # The release already exists if the tag was made on GitHub's release page.
           if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Next Bus $GITHUB_REF_NAME" --notes-file /tmp/notes.md out/NextBus.prg
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Durham Bus Times $GITHUB_REF_NAME" --notes-file /tmp/notes.md dist/*.prg dist/*.iq
           else
             gh release edit "$GITHUB_REF_NAME" --notes-file /tmp/notes.md
-            gh release upload "$GITHUB_REF_NAME" out/NextBus.prg --clobber
+            gh release upload "$GITHUB_REF_NAME" dist/*.prg dist/*.iq --clobber
           fi
