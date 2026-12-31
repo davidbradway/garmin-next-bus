@@ -1,6 +1,6 @@
 # Durham Bus Times
 
-[![Build](https://github.com/davidbradway/garmin-next-bus/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/davidbradway/garmin-next-bus/actions/workflows/build.yml)
+[![Build](https://github.com/garmin-next-bus/garmin-next-bus/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/garmin-next-bus/garmin-next-bus/actions/workflows/build.yml)
 
 Live GoDurham arrivals on a Garmin watch (Connect IQ).
 
@@ -11,7 +11,7 @@ including 50 mm Tactical), 3 Solar and Solar Tactical (45 mm and 50 mm),
 monochrome Crossover and E (40 mm and 45 mm).
 See [manifest.xml](manifest.xml) for the build targets.
 
-Website: <https://davidbradway.github.io/garmin-next-bus/>
+Website: <https://garmin-next-bus.github.io/garmin-next-bus/>
 
 <img src="docs/screenshot.png" width="240" alt="The app on a Forerunner 745, listing the next three route 1 buses at Club Blvd at Northgate Mall: 5 minutes (2 late), 32 minutes and 62 minutes">
 
@@ -21,7 +21,7 @@ Website: <https://davidbradway.github.io/garmin-next-bus/>
 - **BACK**: exit
 
 Find a stop number with the
-[stop search](https://davidbradway.github.io/garmin-next-bus/#find).
+[stop search](https://garmin-next-bus.github.io/garmin-next-bus/#find).
 
 Saved stops are stored only on the watch. The paired phone must be nearby,
 because the watch loads data through it.
@@ -34,10 +34,10 @@ tracking for that bus yet.
 Use the build for your watch's target.
 
 1. On a computer, download the file for your watch:
-   - **Forerunner 745**: [DurhamBusTimes.prg](https://github.com/davidbradway/garmin-next-bus/releases/latest/download/DurhamBusTimes.prg)
+   - **Forerunner 745**: [DurhamBusTimes.prg](https://github.com/garmin-next-bus/garmin-next-bus/releases/latest/download/DurhamBusTimes.prg)
    - **Other watches** use `DurhamBusTimes-<model>.prg`, such as
      `DurhamBusTimes-fenix7.prg`. Check the
-     [latest release](https://github.com/davidbradway/garmin-next-bus/releases/latest)
+     [latest release](https://github.com/garmin-next-bus/garmin-next-bus/releases/latest)
      for the builds currently available. Both sizes of Instinct 3 Solar and
      Solar Tactical use the `instinct3solar45mm` target. The 50 mm Instinct 3
      AMOLED Tactical uses `instinct3amoled50mm`.
@@ -80,7 +80,7 @@ and GoDurham have their own privacy policies.
 
 This is a free hobby project, provided as is. There is no promise of support,
 fixes, updates or continued availability. You can report a problem as a
-[GitHub issue](https://github.com/davidbradway/garmin-next-bus/issues), but it
+[GitHub issue](https://github.com/garmin-next-bus/garmin-next-bus/issues), but it
 may not get a reply. Arrival times can be wrong or missing, so don't rely on
 them for a trip you can't miss.
 

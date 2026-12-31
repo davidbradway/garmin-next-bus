@@ -25,7 +25,7 @@
 
 - [x] Make the repo public, so visitors can download releases
 - [x] Make a page with a download link for the latest release (`docs/index.html`)
-- [x] Turn on GitHub Pages: <https://davidbradway.github.io/garmin-next-bus/>
+- [x] Turn on GitHub Pages: <https://garmin-next-bus.github.io/garmin-next-bus/>
 - [x] Include the install and use instructions from the README
 - [x] Add a screenshot
 - [x] Link the site from the repo's website field
