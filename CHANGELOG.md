@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-31)
 
 - Added builds for Instinct 2, 2S, 2X Solar, 3 AMOLED, 3 Solar, monochrome Crossover and E
 - Added a black-and-white layout for monochrome Instinct displays, including models with a circular sub-screen
+- Tested on a real Instinct 2; the other Instinct builds still need testers
+- Sharper launcher icons on epix, Forerunner 265 and Forerunner 965
+- The project and website moved to <https://garmin-next-bus.github.io/garmin-next-bus/>
 
 ## 0.2.0 (2026-12-30)
 

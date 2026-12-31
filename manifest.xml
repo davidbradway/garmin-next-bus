@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
-    <iq:application id="7c1e5b0a94d24f3e8a6b2d90f1c3e745" type="watch-app" name="@Strings.AppName" entry="DurhamBusTimesApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.1.0" version="0.2.0">
+    <iq:application id="7c1e5b0a94d24f3e8a6b2d90f1c3e745" type="watch-app" name="@Strings.AppName" entry="DurhamBusTimesApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.1.0" version="0.3.0">
         <iq:products>
             <iq:product id="fr745"/>
             <iq:product id="fr245"/>
