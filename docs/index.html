@@ -39,7 +39,7 @@ footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; pa
 <h1>Durham Bus Times</h1>
 <p class="lead">Live GoDurham arrivals on your Garmin watch.</p>
 <p><a class="btn" href="https://github.com/davidbradway/garmin-next-bus/releases/latest/download/DurhamBusTimes.prg">Download for Forerunner 745</a></p>
-<p>Have a different Garmin? Other five-button Forerunner, fēnix and epix watches have their own file, <code>DurhamBusTimes-&lt;model&gt;.prg</code>, in the <a href="https://github.com/davidbradway/garmin-next-bus/releases/latest">latest release</a>. They need testers: <a href="https://github.com/davidbradway/garmin-next-bus/issues/new">say which model you have</a>.</p>
+<p>Have a different Garmin? Check the <a href="https://github.com/davidbradway/garmin-next-bus/releases/latest">latest release</a> for the file for your watch, named <code>DurhamBusTimes-&lt;model&gt;.prg</code>. The source includes other five-button Forerunner, fēnix, epix and Instinct watches. See the <a href="https://github.com/davidbradway/garmin-next-bus#install">installation guide</a> for target names. If you try a build on your watch, <a href="https://github.com/davidbradway/garmin-next-bus/issues/new">say which model you have</a>.</p>
 <p class="note">Free and open source. <a href="https://github.com/davidbradway/garmin-next-bus/releases">All versions</a></p>
 <img class="shot" src="screenshot.png" width="331" height="491" alt="The app on a Forerunner 745, listing the next three route 1 buses at Club Blvd at Northgate Mall: 5 minutes (2 late), 32 minutes and 62 minutes">
 
@@ -53,19 +53,19 @@ footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; pa
 <h2>Install</h2>
 <ol>
 <li>Download the <code>.prg</code> file for your watch on a computer.</li>
-<li>Connect the watch by USB. It shows up as a media device (MTP), not a USB drive.
+<li>Connect the watch with a USB data cable.
 <ul>
-<li><strong>Windows:</strong> no extra software. Open the watch under <strong>This PC</strong>.</li>
-<li><strong>Mac:</strong> install an MTP app such as <a href="https://openmtp.ganeshrvel.com/">OpenMTP</a>, and quit Garmin Express first.</li>
+<li><strong>Windows:</strong> open the watch under <strong>This PC</strong>.</li>
+<li><strong>Mac:</strong> open the watch in Finder if it appears as a drive. For a watch that uses MTP, quit Garmin Express and use an MTP app such as <a href="https://openmtp.ganeshrvel.com/">OpenMTP</a>.</li>
 </ul></li>
 <li>Copy the <code>.prg</code> file into the watch's <code>GARMIN/APPS</code> folder.</li>
-<li>Unplug the watch, press START on the watch face and look for <strong>Durham Bus Times</strong>.</li>
+<li>Unplug the watch, press START (GPS on Instinct) on the watch face and look for <strong>Durham Bus Times</strong>.</li>
 </ol>
-<p class="note">If the watch only charges, try another USB port, then check that its USB mode is set to MTP in the system settings. The file may disappear from <code>APPS</code> once the watch has installed it; that is normal.</p>
+<p class="note">If the watch only charges, try another port or data cable. If the watch has a USB Mode setting, choose MTP or Mass Storage for file transfer. The file may disappear from <code>APPS</code> after installation.</p>
 
 <h2>Use</h2>
 <dl>
-<dt>START</dt><dd>Add a stop by its <a href="#find">number</a>, or remove the current one</dd>
+<dt>START / GPS</dt><dd>Add a stop by its <a href="#find">number</a>, or remove the current one</dd>
 <dt>Hold UP</dt><dd>While entering a number, switch between four and six digits</dd>
 <dt>UP / DOWN</dt><dd>Switch between saved stops</dd>
 <dt>BACK</dt><dd>Exit</dd>

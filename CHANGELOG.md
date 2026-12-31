@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added builds for Instinct 2, 2S, 2X Solar, 3 AMOLED, 3 Solar, monochrome Crossover and E
+- Added a black-and-white layout for monochrome Instinct displays, including models with a circular sub-screen
+
 ## 0.2.0 (2026-12-30)
 
 - Renamed to Durham Bus Times

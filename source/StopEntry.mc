@@ -31,7 +31,7 @@ module StopNumber {
     }
 }
 
-// Stop number entry: UP/DOWN change a digit, START moves on, BACK goes back.
+// UP/DOWN change a digit, START (GPS on Instinct) moves on, and BACK goes back.
 // Nearly all stops have four digits. Holding UP switches to six and back.
 class StopEntryView extends WatchUi.View {
     private var _digits as Array<Number> = [5, 0, 0, 0] as Array<Number>;
@@ -113,26 +113,34 @@ class StopEntryView extends WatchUi.View {
     function onUpdate(dc as Graphics.Dc) as Void {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
-        var w = dc.getWidth();
+        var compact = InstinctLayout.enabled();
+        var w = compact ? InstinctLayout.mainWidth(dc) : dc.getWidth();
         var h = dc.getHeight();
         var c = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        dc.drawText(w / 2, h * 0.24, Graphics.FONT_SMALL, "Stop number", c);
+        if (compact) {
+            dc.drawText(w * 0.12, h * 0.24, Graphics.FONT_TINY, "Stop ID",
+                Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        } else {
+            dc.drawText(w / 2, h * 0.24, Graphics.FONT_SMALL, "Stop number", c);
+        }
         var n = _digits.size();
         var step = w * (n == 4 ? 0.18 : 0.14);
-        var font = Graphics.FONT_NUMBER_MEDIUM;
+        var font = compact ? Graphics.FONT_NUMBER_MILD : Graphics.FONT_NUMBER_MEDIUM;
         if (dc.getTextWidthInPixels("0", font) > step * 0.9) {
-            font = Graphics.FONT_NUMBER_MILD;
+            font = compact ? Graphics.FONT_SMALL : Graphics.FONT_NUMBER_MILD;
         }
         for (var i = 0; i < n; i++) {
-            dc.setColor(i == _pos ? Graphics.COLOR_YELLOW : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            var color = i == _pos && !compact ? Graphics.COLOR_YELLOW : Graphics.COLOR_WHITE;
+            dc.setColor(color, Graphics.COLOR_TRANSPARENT);
             var x = w / 2 + step * (i - (n - 1) / 2.0);
             dc.drawText(x, h * 0.5, font, _digits[i].toString(), c);
             if (i == _pos) {
                 dc.fillRectangle(x - step * 0.4, h * 0.66, step * 0.8, 4);
             }
         }
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        var hint = _status.length() > 0 ? _status : (_pos < n - 1 ? "START: next" : "START: save");
+        dc.setColor(compact ? Graphics.COLOR_WHITE : Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        var select = compact ? "GPS" : "START";
+        var hint = _status.length() > 0 ? _status : select + (_pos < n - 1 ? ": next" : ": save");
         dc.drawText(w / 2, h * 0.78, Graphics.FONT_XTINY, hint, c);
         if (!_busy) {
             dc.drawText(w / 2, h * 0.88, Graphics.FONT_XTINY, n == 4 ? "Hold UP: 6 digits" : "Hold UP: 4 digits", c);

@@ -90,15 +90,51 @@ class ArrivalsView extends WatchUi.View {
     function onUpdate(dc as Graphics.Dc) as Void {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
-        var w = dc.getWidth();
+        var compact = InstinctLayout.enabled();
+        var w = compact ? InstinctLayout.mainWidth(dc) : dc.getWidth();
         var h = dc.getHeight();
         var stops = StopStore.all();
         if (stops.size() == 0) {
-            message(dc, "Durham\nBus Times\n\nPress START\nto add a stop");
+            message(dc, compact ? "Durham Bus Times\n\nPress GPS to add a stop"
+                : "Durham\nBus Times\n\nPress START\nto add a stop", w, compact);
             return;
         }
 
         var name = (stops[StopStore.current] as Array)[1] as String;
+        var small = Graphics.FONT_XTINY;
+        var sh = dc.getFontHeight(small);
+        var top = drawStopName(dc, name, w, sh, compact);
+
+        var foot = (h * 0.89).toNumber();
+        dc.setColor(compact ? Graphics.COLOR_WHITE : Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        if (stops.size() > 1) {
+            dc.drawText(w / 2, foot, small, (StopStore.current + 1) + "/" + stops.size(),
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
+
+        var list = _arrivals;
+        if (list == null || Time.now().value() - _loadedAt > STALE_S) {
+            message(dc, _error != null ? _error as String : "Loading...", w, compact);
+            return;
+        }
+
+        var rowH = (foot - sh / 2 - top) / 3;
+        var now = Time.now().value();
+        var shown = 0;
+        for (var i = 0; i < list.size() && shown < 3; i++) {
+            if (list[i].due < now - 30) {
+                continue;
+            }
+            row(dc, list[i], now, top + rowH * shown + rowH / 2, w, compact);
+            shown++;
+        }
+        if (shown == 0) {
+            message(dc, "No more buses\nlisted", w, compact);
+        }
+    }
+
+    private function drawStopName(dc as Graphics.Dc, name as String, w as Number, sh as Number,
+            compact as Boolean) as Number {
         var line1 = name;
         var line2 = "";
         var at = name.find(" at ");
@@ -107,50 +143,40 @@ class ArrivalsView extends WatchUi.View {
             line2 = name.substring(at + 1, name.length()) as String;
         }
         var small = Graphics.FONT_XTINY;
-        var sh = dc.getFontHeight(small);
-        var y = (h * 0.09).toNumber();
-        dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, y, small, fit(dc, line1, small, w * 0.62), Graphics.TEXT_JUSTIFY_CENTER);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, y + sh, small, fit(dc, line2, small, w * 0.80), Graphics.TEXT_JUSTIFY_CENTER);
-
-        var foot = (h * 0.89).toNumber();
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        if (stops.size() > 1) {
-            dc.drawText(w / 2, foot, small, (StopStore.current + 1) + "/" + stops.size(),
-                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        }
-
-        var list = _arrivals;
-        if (list == null || Time.now().value() - _loadedAt > STALE_S) {
-            message(dc, _error != null ? _error as String : "Loading...");
-            return;
-        }
-
+        var y = (dc.getHeight() * 0.09).toNumber();
         var top = y + sh * 2 + 4;
-        var rowH = (foot - sh / 2 - top) / 3;
-        var now = Time.now().value();
-        var shown = 0;
-        for (var i = 0; i < list.size() && shown < 3; i++) {
-            if (list[i].due < now - 30) {
-                continue;
-            }
-            row(dc, list[i], now, top + rowH * shown + rowH / 2);
-            shown++;
+        if (!compact) {
+            dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, y, small, fit(dc, line1, small, w * 0.62), Graphics.TEXT_JUSTIFY_CENTER);
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, y + sh, small, fit(dc, line2, small, w * 0.80), Graphics.TEXT_JUSTIFY_CENTER);
+            return top;
         }
-        if (shown == 0) {
-            message(dc, "No more buses\nlisted");
+
+        var sub = InstinctLayout.subscreen();
+        var left = w * 0.12;
+        var right = sub != null && sub.x != null ? (sub.x as Number) - 4 : w * 0.88;
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(left, y, small, fit(dc, line1, small, right - left), Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(left, y + sh, small, fit(dc, line2, small, right - left), Graphics.TEXT_JUSTIFY_LEFT);
+        if (sub != null && sub.y != null) {
+            var belowSubscreen = (sub.y as Number) + sub.height + 2;
+            return belowSubscreen > top ? belowSubscreen : top;
         }
+        return top;
     }
 
-    private function row(dc as Graphics.Dc, a as Arrival, now as Number, y as Number) as Void {
-        var w = dc.getWidth();
+    private function row(dc as Graphics.Dc, a as Arrival, now as Number, y as Number,
+            w as Number, compact as Boolean) as Void {
         var vc = Graphics.TEXT_JUSTIFY_VCENTER;
-        var big = Graphics.FONT_SMALL;
+        var big = compact ? Graphics.FONT_TINY : Graphics.FONT_SMALL;
         var mins = (a.due - now) / 60;
+        var eta = mins <= 0 ? "Due" : mins + " min";
+        var left = w * 0.12;
+        var right = w * 0.88;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w * 0.12, y, big, a.route, Graphics.TEXT_JUSTIFY_LEFT | vc);
-        dc.drawText(w * 0.88, y, big, mins <= 0 ? "Due" : mins + " min", Graphics.TEXT_JUSTIFY_RIGHT | vc);
+        dc.drawText(left, y, big, a.route, Graphics.TEXT_JUSTIFY_LEFT | vc);
+        dc.drawText(right, y, big, eta, Graphics.TEXT_JUSTIFY_RIGHT | vc);
 
         var note = "on time";
         var color = Graphics.COLOR_GREEN;
@@ -165,13 +191,34 @@ class ArrivalsView extends WatchUi.View {
             note = "sched";
             color = Graphics.COLOR_LT_GRAY;
         }
+        var small = Graphics.FONT_XTINY;
+        var center = w * 0.43;
+        if (compact) {
+            var noteLeft = left + dc.getTextWidthInPixels(a.route, big) + 3;
+            var noteRight = right - dc.getTextWidthInPixels(eta, big) - 3;
+            var noteWidth = noteRight - noteLeft;
+            if (dc.getTextWidthInPixels(note, small) > noteWidth) {
+                var minutes = a.late.abs() / 60;
+                if (minutes > 0) {
+                    note = (a.late > 0 ? "+" : "-") + minutes;
+                } else if (a.late != 0) {
+                    note = "OK";
+                }
+                if (dc.getTextWidthInPixels(note, small) > noteWidth) {
+                    return;
+                }
+            }
+            center = (noteLeft + noteRight) / 2;
+            color = Graphics.COLOR_WHITE;
+        }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w * 0.43, y, Graphics.FONT_XTINY, note, Graphics.TEXT_JUSTIFY_CENTER | vc);
+        dc.drawText(center, y, small, note, Graphics.TEXT_JUSTIFY_CENTER | vc);
     }
 
-    private function message(dc as Graphics.Dc, text as String) as Void {
+    private function message(dc as Graphics.Dc, text as String, w as Number, compact as Boolean) as Void {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dc.getWidth() / 2, dc.getHeight() * 0.56, Graphics.FONT_SMALL, text,
+        var font = compact ? Graphics.FONT_XTINY : Graphics.FONT_SMALL;
+        dc.drawText(w / 2, dc.getHeight() * (compact ? 0.61 : 0.56), font, text,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
